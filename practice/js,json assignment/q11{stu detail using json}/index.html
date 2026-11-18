@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details Using JSON</title>
+</head>
+
+<body>
+
+    <h1>Student Information</h1>
+
+    <div id="student"></div>
+
+    <script>
+        // Step 1: Create JSON object
+        let jsonData = `{
+            "rollNumber": 101,
+            "name": "Rahul Sharma",
+            "course": "B.Sc Computer Science",
+            "semester": 3,
+            "marks": 85
+        }`;
+
+        // Step 2: Parse JSON into JavaScript object
+        let student = JSON.parse(jsonData);
+
+        // Step 3: Display student information
+        document.getElementById("student").innerHTML =
+            "<p>Roll Number: " + student.rollNumber + "</p>" +
+            "<p>Name: " + student.name + "</p>" +
+            "<p>Course: " + student.course + "</p>" +
+            "<p>Semester: " + student.semester + "</p>" +
+            "<p>Marks: " + student.marks + "</p>";
+
+    </script>
+
+</body>
+</html>

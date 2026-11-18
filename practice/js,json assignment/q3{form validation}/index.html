@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+        }
+
+        #result {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    Name:
+    <input type="text" id="name"><br>
+
+    Email:
+    <input type="text" id="email"><br>
+
+    Mobile Number:
+    <input type="text" id="mobile"><br>
+
+    Password:
+    <input type="password" id="password"><br>
+
+    <button onclick="validateForm()">Register</button>
+
+    <p id="result"></p>
+
+    <script>
+        function validateForm() {
+
+            let n = document.getElementById("name").value;
+            let e = document.getElementById("email").value;
+            let m = document.getElementById("mobile").value;
+            let p = document.getElementById("password").value;
+
+            let msg = "";
+
+            if (n.trim() === "") {
+                msg = "Name should not be empty!";
+            }
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) {
+                msg = "Please enter a valid email!";
+            }
+            else if (!/^\d{10}$/.test(m)) {
+                msg = "Mobile number must contain 10 digits!";
+            }
+            else if (p.length < 8) {
+                msg = "Password must contain at least 8 characters!";
+            }
+            else {
+                msg = "Registration Successful!";
+            }
+
+            document.getElementById("result").innerHTML = msg;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Operations</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        h2 {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Marks Array Operations</h2>
+
+    <p id="result"></p>
+
+    <script>
+
+        // Store 10 student marks in an array
+        let marks = [45, 78, 90, 56, 67, 88, 34, 95, 72, 60];
+
+        // Display all marks
+        document.getElementById("result").innerHTML =
+            "All Marks: " + marks.join(" ; ") + "<br><br>";
+
+        // Find highest and lowest marks
+        let highest = Math.max(...marks);
+        let lowest = Math.min(...marks);
+
+        // Calculate average marks
+        let sum = 0;
+
+        for (let i = 0; i < marks.length; i++) {
+            sum = sum + marks[i];
+        }
+
+        let average = sum / marks.length;
+
+        // Count students scoring above 60
+        let count = 0;
+
+        for (let i = 0; i < marks.length; i++) {
+            if (marks[i] > 60) {
+                count++;
+            }
+        }
+
+        // Sort marks in ascending order
+        let sortedMarks = [...marks].sort(function(a, b) {
+            return a - b;
+        });
+
+        // Display all results
+        document.getElementById("result").innerHTML +=
+            "Highest Marks: " + highest + "<br>" +
+            "Lowest Marks: " + lowest + "<br>" +
+            "Average Marks: " + average + "<br>" +
+            "Students Above 60: " + count + "<br>" +
+            "Ascending Order: " + sortedMarks.join(", ");
+
+
+    // document.getElementById("result").innerHTML += " <br>done";        
+    </script>
+
+</body>
+</html>

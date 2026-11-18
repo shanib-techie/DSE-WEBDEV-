@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Events</title>
+
+    <style>
+         body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 10px;
+        }
+        /* button { 
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        #result {
+            color: red;
+            font-weight: bold;
+        } */
+    </style>
+</head>
+
+<body>
+
+    <h2>JavaScript Events Demonstration</h2>
+
+    <!-- onclick: Executes when button is clicked -->
+    <button onclick="showClick()">Click Me</button>
+
+    <!-- ondblclick: Executes when element is double-clicked -->
+    <p ondblclick="showDoubleClick()">
+        Double-click on this paragraph.
+    </p>
+
+    <!-- onmouseover: Executes when mouse moves over the paragraph -->
+    <p onmouseover="showMouseOver()">
+        Move mouse over this paragraph.
+    </p>
+
+    <!-- onmouseout: Executes when mouse leaves the paragraph -->
+    <p onmouseout="showMouseOut()">
+        Move mouse away from this paragraph.
+    </p>
+
+    <!-- onchange: Executes when input value is changed -->
+    <input type="text" onchange="showChange()"
+           placeholder="Enter something and leave">
+
+    <br>
+
+    <!-- onfocus: Executes when input gets focus -->
+    <input type="text" onfocus="showFocus()"
+           placeholder="Click here to focus">
+
+    <br>
+
+    <!-- onblur: Executes when input loses focus -->
+    <input type="text" onblur="showBlur()"
+           placeholder="Click here and then outside">
+
+    <p id="result">Event messages will appear here.</p>
+
+    <script>
+
+        // Function for onclick event
+        function showClick() {
+            document.getElementById("result").innerHTML =
+            "Button clicked!";
+        }
+
+        // Function for ondblclick event
+        function showDoubleClick() {
+            document.getElementById("result").innerHTML =
+            "Paragraph double-clicked!";
+        }
+
+        // Function for onmouseover event
+        function showMouseOver() {
+            document.getElementById("result").innerHTML =
+            "Mouse moved over paragraph!";
+        }
+
+        // Function for onmouseout event
+        function showMouseOut() {
+            document.getElementById("result").innerHTML =
+            "Mouse moved out of paragraph!";
+        }
+
+        // Function for onchange event
+        function showChange() {
+            document.getElementById("result").innerHTML =
+            "Input value changed!";
+        }
+
+        // Function for onfocus event
+        function showFocus() {
+            document.getElementById("result").innerHTML =
+            "Input field is focused!";
+        }
+
+        // Function for onblur event
+        function showBlur() {
+            document.getElementById("result").innerHTML =
+            "Input field lost focus!";
+        }
+
+    </script>
+
+</body>
+</html>

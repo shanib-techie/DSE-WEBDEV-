@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+
+    Number 1:
+    <input type="number" id="n1">
+    <br><br>
+
+    Number 2:
+    <input type="number" id="n2">
+    <br><br>
+
+    Operation:
+    <select id="op">
+        <option value="+">Addition (+)</option>
+        <option value="-">Subtraction (-)</option>
+        <option value="*">Multiplication (*)</option>
+        <option value="/">Division (/)</option>
+    </select>
+    <br><br>
+
+    <button onclick="calculate()">Calculate</button>
+    <button onclick="clearAll()">Clear</button>
+    <br><br>
+
+    Result:
+    <input type="text" id="result" readonly>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+<script>
+    
+function calculate() {
+    let a = Number(document.getElementById("n1").value);
+    let b = Number(document.getElementById("n2").value);
+    let op = document.getElementById("op").value;
+    let r;
+
+    if (op == "+")
+        r = a + b;
+    else if (op == "-")
+        r = a - b;
+    else if (op == "*")
+        r = a * b;
+    else if (op == "/")
+        r = b == 0 ? "Cannot divide by zero" : a / b;
+
+    document.getElementById("result").value = r;
+}
+
+function clearAll() {
+    document.getElementById("n1").value = "";
+    document.getElementById("n2").value = "";
+    document.getElementById("op").value = "+";
+    document.getElementById("result").value = "";
+}
+</script>

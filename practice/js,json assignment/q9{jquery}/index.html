@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Selectors</title>
+
+    <!-- Include jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>First Heading</h2>
+
+    <h2>Second Heading</h2>
+
+    <p> This is the first paragraph. </p>
+
+    <p> This is the second paragraph. </p>
+
+    <p> This is the third paragraph. </p>
+
+    <h3>My List</h3>
+
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>jQuery</li>
+        <li>Python</li>
+    </ul>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Change color of all paragraphs to blue
+            $("p").css("color", "blue");
+
+            // Change background color of first heading
+            $("h2").first().css("background-color", "yellow");
+
+            // Hide the second paragraph
+            $("p").eq(1).hide();
+
+            // Change font size of all list items
+            $("li").css("font-size", "20px");
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Events</title>
+
+    <!-- Include jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        p {
+            padding: 15px;
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>jQuery Events Demonstration</h2>
+
+    <!-- Button for click and double click events -->
+    <button id="btn">Click or Double Click Me</button>
+
+    <!-- Paragraph for mouse events -->
+    <p id="para">Move your mouse over this paragraph.</p>
+
+    <!-- Text box for focus, blur and change events -->
+    <input type="text" id="textbox" placeholder="Enter your name">
+
+    <!-- Display event messages -->
+    <h3 id="result">Event messages will appear here.</h3>
+
+    <script>
+        $(document).ready(function() {
+
+            // Click event
+            $("#btn").click(function() {
+                $("#result").html("Button Clicked!");
+            });
+
+            // Double click event
+            $("#btn").dblclick(function() {
+                $("#result").html("Button Double Clicked!");
+            });
+
+            // Mouse enter event
+            $("#para").mouseenter(function() {
+                $("#result").html("Mouse Entered the Paragraph!");
+            });
+
+            // Mouse leave event
+            $("#para").mouseleave(function() {
+                $("#result").html("Mouse Left the Paragraph!");
+            });
+
+            // Focus event
+            $("#textbox").focus(function() {
+                $("#result").html("Text Box is Focused!");
+            });
+
+            // Blur event
+            $("#textbox").blur(function() {
+                $("#result").html("Text Box Lost Focus!");
+            });
+
+            // Change event
+            $("#textbox").change(function() {
+                $("#result").html("Text Box Value Changed!");
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        p {
+            font-size: 18px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>DOM Manipulation</h2>
+
+    <p id="para">
+        Welcome to JavaScript DOM Manipulation.
+    </p>
+
+    <!-- Button to change paragraph text -->
+    <button onclick="changeText()">Change Text</button>
+
+    <!-- Button to change background color -->
+    <button onclick="changeColor()">Change Background Color</button>
+
+    <!-- Button to increase font size -->
+    <button onclick="increaseSize()">Increase Font Size</button>
+
+    <script>
+
+        // Function to change paragraph text
+        function changeText() {
+            document.getElementById("para").innerHTML =
+                "Text has been changed successfully!";
+        }
+
+        // Function to change background color
+        function changeColor() {
+            document.getElementById("para").style.backgroundColor =
+                "yellow";
+        }
+
+        // Function to increase font size
+        function increaseSize() {
+            document.getElementById("para").style.fontSize =
+                "30px";
+        }
+
+    </script>
+
+</body>
+</html>
+

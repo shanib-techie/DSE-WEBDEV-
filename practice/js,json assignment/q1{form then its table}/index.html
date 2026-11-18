@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 8px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+            width: 50%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Information Form</h2>
+
+    Student Name:
+    <input type="text" id="name" placeholder="enter your name"><br>
+
+    Roll Number:
+    <input type="text" id="roll" placeholder="csc/24/42"><br>
+
+    Course:
+    <input type="text" id="course"><br>
+
+    Semester:
+    <input type="text" id="semester"><br>
+
+    Email Address:
+    <input type="email" id="email"><br>
+
+    <button onclick="displayInfo()">Submit</button>
+
+    <div id="result"> <h1 style="color:whitesmoke;background-color: black;border: 2PX solid black; border-radius: 5PX;width: max-content;">GET STDENT DETAIL AFTER CLICK ON SUBMIT</h1></div>
+
+    <script>
+        function displayInfo() {
+
+            let n = document.getElementById("name").value;
+            let r = document.getElementById("roll").value;
+            let c = document.getElementById("course").value;
+            let s = document.getElementById("semester").value;
+            let e = document.getElementById("email").value;
+
+            document.getElementById("result").innerHTML =
+                "<h3>Student Details</h3>" +
+                "<table>" +
+                "<tr><th>Field</th><th>Information</th></tr>" +
+                "<tr><td>Student Name</td><td>" + n + "</td></tr>" +
+                "<tr><td>Roll Number</td><td>" + r + "</td></tr>" +
+                "<tr><td>Course</td><td>" + c + "</td></tr>" +
+                "<tr><td>Semester</td><td>" + s + "</td></tr>" +
+                "<tr><td>Email Address</td><td>" + e + "</td></tr>" +
+                "</table>";
+        }
+    </script>
+
+</body>
+</html>

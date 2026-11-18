@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Catalogue Using JSON</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightyellow;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            color: darkblue;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Product Catalogue</h1>
+
+    <!-- Display All Products -->
+    <h2>1. All Products</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+
+        <tbody id="productTable"></tbody>
+    </table>
+
+    <!-- Products by Category -->
+    <h2>2. Products by Category</h2>
+
+    <label>Select Category:</label>
+
+    <select id="category" onchange="showCategory()">
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Books">Books</option>
+    </select>
+
+    <ul id="categoryProducts"></ul>
+
+    <!-- Most Expensive Product -->
+    <h2>3. Most Expensive Product</h2>
+
+    <p id="expensive"></p>
+
+    <!-- Total Price -->
+    <h2>4. Total Price of All Products</h2>
+
+    <p id="total"></p>
+
+    <script>
+
+        // Step 1: Create JSON Array
+
+        let jsonData = `[
+            {
+                "id": 101,
+                "name": "Laptop",
+                "price": 50000,
+                "category": "Electronics"
+            },
+            {
+                "id": 102,
+                "name": "Mobile",
+                "price": 20000,
+                "category": "Electronics"
+            },
+            {
+                "id": 103,
+                "name": "T-Shirt",
+                "price": 800,
+                "category": "Clothing"
+            },
+            {
+                "id": 104,
+                "name": "Java Book",
+                "price": 600,
+                "category": "Books"
+            },
+            {
+                "id": 105,
+                "name": "Jeans",
+                "price": 1500,
+                "category": "Clothing"
+            }
+        ]`;
+
+        // Step 2: Parse JSON
+
+        let products = JSON.parse(jsonData);
+
+
+        // Step 3: Display All Products
+
+        let table = "";
+
+        products.forEach(function(p) {
+            table += "<tr>" +
+                "<td>" + p.id + "</td>" +
+                "<td>" + p.name + "</td>" +
+                "<td>₹" + p.price + "</td>" +
+                "<td>" + p.category + "</td>" +
+                "</tr>";
+        });
+
+        document.getElementById("productTable").innerHTML = table;
+
+
+        // Step 4: Display Products by Category
+
+        function showCategory() {
+
+            let selected = document.getElementById("category").value;
+
+            let result = products.filter(function(p) {
+                return p.category === selected;
+            });
+
+            let output = "";
+
+            result.forEach(function(p) {
+                output += "<li>" + p.name + " - ₹" + p.price + "</li>";
+            });
+
+            document.getElementById("categoryProducts").innerHTML = output;
+        }
+
+        showCategory();
+
+
+        // Step 5: Find Most Expensive Product
+
+        let expensive = products.reduce(function(a, b) {
+            return a.price > b.price ? a : b;
+        });
+
+        document.getElementById("expensive").innerHTML =
+            expensive.name + " - ₹" + expensive.price;
+
+
+        // Step 6: Calculate Total Price
+
+        let total = products.reduce(function(sum, p) {
+            return sum + p.price;
+        }, 0);
+
+        document.getElementById("total").innerHTML =
+            "Total Price = ₹" + total;
+
+    </script>
+
+</body>
+</html>
