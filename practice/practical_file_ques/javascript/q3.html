@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Box Focus</title>
+</head>
+
+<body>
+
+    <h2>Change Background Color on Focus</h2>
+
+    Enter Your Name:
+    <input type="text" id="name"
+           onfocus="changeColor()"
+           onblur="removeColor()">
+
+    <script>
+
+        function changeColor() {
+            document.getElementById("name").style.backgroundColor = "yellow";
+        }
+
+        function removeColor() {
+            document.getElementById("name").style.backgroundColor = "white";
+        }
+
+    </script>
+
+</body>
+</html>

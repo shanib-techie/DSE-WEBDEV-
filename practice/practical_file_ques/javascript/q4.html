@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: darkblue;
+    }
+
+    form {
+        background-color: white;
+        width: 350px;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid gray;
+        border-radius: 8px;
+    }
+
+    input, select, textarea {
+        padding: 6px;
+        margin-top: 5px;
+    }
+
+    input[type="text"], input[type="date"] {
+        width: 95%;
+    }
+
+    input[type="submit"] {
+        background-color: green;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+    }
+
+    input[type="reset"] {
+        background-color: red;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+    }
+</style>
+<head>
+    <title>Student Registration Form</title>
+
+    <script>
+
+        // Validate Roll Number
+        function validateRoll() {
+            var roll = document.getElementById("roll").value;
+
+            if (!/^[0-9]{7}$/.test(roll)) {
+                alert("Roll Number must contain exactly 7 digits");
+                return false;
+            }
+            return true;
+        }
+
+        // Validate Name
+        function validateName() {
+            var name = document.getElementById("name").value;
+
+            if (!/^[A-Za-z ]+$/.test(name) || name.trim() == "") {
+                alert("Name should contain only alphabets");
+                return false;
+            }
+            return true;
+        }
+
+        // Validate Date of Birth
+        function validateDOB() {
+            var dob = document.getElementById("dob").value;
+
+            if (dob == "") {
+                alert("Please enter your Date of Birth");
+                return false;
+            }
+            return true;
+        }
+
+        // Validate Email
+        function validateEmail() {
+            var email = document.getElementById("email").value;
+
+            if (email == "" || !email.includes("@")) {
+                alert("Please enter a valid Email");
+                return false;
+            }
+            return true;
+        }
+
+        // Validate Course
+        function validateCourse() {
+            var course = document.getElementById("course").value;
+
+            if (course == "") {
+                alert("Please select a course");
+                return false;
+            }
+            return true;
+        }
+
+        // Validate Gender
+        function validateGender() {
+            var gender = document.querySelector(
+                'input[name="gender"]:checked'
+            );
+
+            if (gender == null) {
+                alert("Please select your gender");
+                return false;
+            }
+            return true;
+        }
+
+        // Validate Hobbies
+        function validateHobbies() {
+            var hobbies = document.querySelectorAll(
+                'input[name="hobby"]:checked'
+            );
+
+            if (hobbies.length == 0) {
+                alert("Please select at least one hobby");
+                return false;
+            }
+            return true;
+        }
+
+        // Validate Complete Form
+        function validateForm() {
+
+            if (!validateRoll()) return false;
+            if (!validateName()) return false;
+            if (!validateDOB()) return false;
+            if (!validateEmail()) return false;
+            if (!validateCourse()) return false;
+            if (!validateGender()) return false;
+            if (!validateHobbies()) return false;
+
+            alert("Form submitted successfully!");
+            return false;
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        Roll Number:
+        <input type="text" id="roll">
+        <br><br>
+
+        Name:
+        <input type="text" id="name">
+        <br><br>
+
+        Date of Birth:
+        <input type="date" id="dob">
+        <br><br>
+
+        Email:
+        <input type="text" id="email">
+        <br><br>
+
+        Address:
+        <textarea id="address"></textarea>
+        <br><br>
+
+        Course:
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="BSc CS">BSc Computer Science</option>
+            <option value="BCA">BCA</option>
+            <option value="BBA">BBA</option>
+        </select>
+        <br><br>
+
+        Gender:
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        Hobbies:
+        <input type="checkbox" name="hobby" value="Reading"> Reading
+        <input type="checkbox" name="hobby" value="Sports"> Sports
+        <input type="checkbox" name="hobby" value="Music"> Music
+        <br><br>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+
+</body>
+</html>

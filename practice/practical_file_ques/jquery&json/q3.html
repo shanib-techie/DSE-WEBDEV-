@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekend Checker</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            width: 350px;
+            margin: auto;
+            border: 1px solid gray;
+            border-radius: 8px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h2>Weekend Checker</h2>
+
+        <p>Select a Date:</p>
+
+        <input type="date" id="date">
+
+        <br>
+
+        <button id="check">Check Weekend</button>
+
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#check").click(function() {
+
+                var dateValue = $("#date").val();
+
+                if (dateValue == "") {
+                    $("#result").text("Please select a date.");
+                    return;
+                }
+
+                var date = new Date(dateValue + "T00:00:00");
+
+                var day = date.getDay();
+
+                if (day == 0 || day == 6) {
+                    $("#result").text("It is a Weekend!");
+                    $("#result").css("color", "green");
+                }
+                else {
+                    $("#result").text("It is a Weekday!");
+                    $("#result").css("color", "red");
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

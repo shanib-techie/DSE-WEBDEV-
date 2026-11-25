@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Selectors</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>jQuery Selectors</h2>
+
+    <p id="para1">This is an ID selector example.</p>
+
+    <p class="myClass">This is a Class selector example.</p>
+
+    <p>This is an Element selector example.</p>
+
+    <input type="text" name="username" value="Student">
+    <br><br>
+
+    <button id="idBtn">ID Selector</button>
+    <button id="classBtn">Class Selector</button>
+    <button id="elementBtn">Element Selector</button>
+    <button id="attributeBtn">Attribute Selector</button>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // ID Selector
+            $("#idBtn").click(function() {
+                $("#para1").css("color", "red");
+            });
+
+            // Class Selector
+            $("#classBtn").click(function() {
+                $(".myClass").css("color", "blue");
+            });
+
+            // Element Selector
+            $("#elementBtn").click(function() {
+                $("p").css("background-color", "yellow");
+            });
+
+            // Attribute Selector
+            $("#attributeBtn").click(function() {
+                $("input[name='username']").css("background-color", "lightgreen");
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

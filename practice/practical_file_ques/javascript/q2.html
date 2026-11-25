@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arithmetic Operations</title>
+</head>
+
+<body>
+
+    <h2>Arithmetic Operations</h2>
+
+    First Number:
+    <input type="number" id="num1">
+    <br><br>
+
+    Second Number:
+    <input type="number" id="num2">
+    <br><br>
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">*</button>
+    <button onclick="calculate('/')">/</button>
+
+    <script>
+
+        function calculate(operator) {
+
+            var a = parseFloat(document.getElementById("num1").value);
+            var b = parseFloat(document.getElementById("num2").value);
+
+            if (isNaN(a) || isNaN(b)) {
+                alert("Please enter both numbers");
+                return;
+            }
+
+            var result;
+
+            if (operator == '+') {
+                result = a + b;
+            }
+            else if (operator == '-') {
+                result = a - b;
+            }
+            else if (operator == '*') {
+                result = a * b;
+            }
+            else if (operator == '/') {
+
+                if (b == 0) {
+                    alert("Cannot divide by zero");
+                    return;
+                }
+
+                result = a / b;
+            }
+
+            alert("Result = " + result);
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Semantic Tags</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        header, nav, main, section, footer {
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid black;
+        }
+
+        header {
+            background-color: lightblue;
+            text-align: center;
+        }
+
+        nav {
+            background-color: lightgray;
+        }
+
+        nav a {
+            margin: 10px;
+        }
+
+        section {
+            background-color: lightyellow;
+        }
+
+        footer {
+            background-color: lightgreen;
+            text-align: center;
+        }
+
+        figure {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Website</h1>
+        <p>Welcome to My Webpage</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Section -->
+        <section id="home">
+            <h2>Home Section</h2>
+            <p>This is the main home section of the webpage.</p>
+        </section>
+
+        <section id="about">
+            <h2>About Section</h2>
+            <p>HTML is used to create web pages.</p>
+
+            <!-- Figure and Figure Caption -->
+            <figure>
+                <img src="https://placehold.co/250x150/87CEEB/black?text=HTML+Image"
+                     alt="HTML Image" width="250">
+
+                <figcaption>
+                    Figure 1: Example of an HTML Image
+                </figcaption>
+            </figure>
+
+        </section>
+
+        <!-- Details and Summary -->
+        <section>
+            <h2>More Information</h2>
+
+            <details>
+                <summary>What is HTML?</summary>
+
+                <p>
+                    HTML stands for HyperText Markup Language.
+                    It is used to create webpages.
+                </p>
+            </details>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Copyright 2026 My Website</p>
+        <p>Contact: example@gmail.com</p>
+    </footer>
+
+</body>
+</html>

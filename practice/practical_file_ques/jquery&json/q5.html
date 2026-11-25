@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Events in jQuery</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: white;
+            padding: 50px;
+        }
+
+        a {
+            font-size: 22px;
+            color: blue;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>jQuery Mouse Events</h2>
+
+    <a href="https://www.example.edu/"
+       id="myLink">
+       It shows the mouse events
+    </a>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Mouseover Event
+            $("#myLink").mouseover(function() {
+
+                $("body").css("background-color", "green");
+
+                $("#myLink").text("I'm green now");
+
+            });
+
+            // Mouseout Event
+            $("#myLink").mouseout(function() {
+
+                $("body").css("background-color", "red");
+
+                $("#myLink").text("I'm red now");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

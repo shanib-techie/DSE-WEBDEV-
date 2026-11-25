@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Computer Science Department</title>
+
+    <style>
+
+        /* ID Selector */
+        #header {
+            background-color: darkblue;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Navigation Class */
+        .navbar {
+            background-color: black;
+            overflow: hidden;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            display: inline-block;
+        }
+
+        /* Hover Selector */
+        .navbar a:hover {
+            background-color: gray;
+        }
+
+        /* Dropdown Class */
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: lightgray;
+            min-width: 150px;
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: black;
+            display: block;
+            padding: 10px;
+        }
+
+        /* Show Dropdown on Hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Content Class */
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        #footer {
+            background-color: darkblue;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div id="header">
+        <h1>Computer Science Department</h1>
+        <p>Welcome to Our Department</p>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="navbar">
+
+        <a href="#home">Home</a>
+
+        <!-- Faculty Dropdown -->
+        <div class="dropdown">
+            <a href="#faculty">Faculty ▼</a>
+
+            <div class="dropdown-content">
+                <a href="#faculty">Teaching Staff</a>
+                <a href="#faculty">HOD</a>
+            </div>
+        </div>
+
+        <!-- Courses Dropdown -->
+        <div class="dropdown">
+            <a href="#courses">Courses ▼</a>
+
+            <div class="dropdown-content">
+                <a href="#courses">BCA</a>
+                <a href="#courses">BSc Computer Science</a>
+                <a href="#courses">MCA</a>
+            </div>
+        </div>
+
+        <!-- Activities Dropdown -->
+        <div class="dropdown">
+            <a href="#activities">Activities ▼</a>
+
+            <div class="dropdown-content">
+                <a href="#activities">Seminars</a>
+                <a href="#activities">Workshops</a>
+                <a href="#activities">Events</a>
+            </div>
+        </div>
+
+        <a href="#contact">Contact</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="content" id="home">
+
+        <h2>About Our Department</h2>
+
+        <p>
+            The Computer Science Department provides
+            knowledge about programming, computers
+            and modern technologies.
+        </p>
+
+        <h2 id="faculty">Our Faculty</h2>
+        <p>Our department has experienced teachers.</p>
+
+        <h2 id="courses">Courses Offered</h2>
+        <p>BCA, BSc Computer Science and MCA.</p>
+
+        <h2 id="activities">Department Activities</h2>
+        <p>Seminars, Workshops and Technical Events.</p>
+
+        <h2 id="contact">Contact Us</h2>
+        <p>Email: csdepartment@example.com</p>
+
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+        <p>Computer Science Department</p>
+    </div>
+
+</body>
+</html>

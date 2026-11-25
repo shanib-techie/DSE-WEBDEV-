@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        form {
+            width: 350px;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        input, select, textarea {
+            margin: 5px;
+        }
+    </style>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+
+            document.getElementById("message").innerHTML =
+                "Form submitted";
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form onsubmit="submitForm(event)">
+
+        <!-- Text Box -->
+        Name:
+        <input type="text" name="name" required>
+        <br><br>
+
+        Email:
+        <input type="email" name="email" required>
+        <br><br>
+
+        <!-- Text Area -->
+        Address:
+        <br>
+        <textarea name="address" rows="4" cols="30"></textarea>
+        <br><br>
+
+        <!-- Dropdown Box -->
+        Course:
+        <select name="course">
+            <option>BCA</option>
+            <option>BSc Computer Science</option>
+            <option>BBA</option>
+            <option>BA</option>
+        </select>
+
+        <br><br>
+
+        <!-- Radio Buttons -->
+        Gender:
+        <br>
+
+        <input type="radio" name="gender" value="Male">
+        Male
+
+        <input type="radio" name="gender" value="Female">
+        Female
+
+        <input type="radio" name="gender" value="Other">
+        Other
+
+        <br><br>
+
+        <!-- Checkboxes -->
+        Hobbies:
+        <br>
+
+        <input type="checkbox" name="hobby" value="Reading">
+        Reading
+
+        <input type="checkbox" name="hobby" value="Sports">
+        Sports
+
+        <input type="checkbox" name="hobby" value="Music">
+        Music
+
+        <br><br>
+
+        <!-- Reset and Submit Buttons -->
+        <input type="reset" value="Reset">
+
+        <input type="submit" value="Submit">
+
+    </form>
+
+    <h3 id="message"></h3>
+
+</body>
+</html>
